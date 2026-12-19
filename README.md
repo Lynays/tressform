@@ -1,0 +1,158 @@
+# Tressform
+
+简体中文 | [English](README_EN.md) | [日本語](README_JA.md)
+
+在 **Blender** 中根据单张或多视图（现在只推荐单视图，目前这个Skill的流程根据实测对多视图的效果会有些许副作用，之后会进行更新优化）参考制作、续做、局部修整或只读评审**风格化连续薄面头发**的 Agent Skill。
+
+> An Agent Skill for building, refining, and reviewing stylized continuous thin-sheet anime hair in Blender from single-view or multi-view references.
+
+- **定位**：开放单层四边面、视觉零厚度、保留可编辑控制网格与未应用细分，将细丝与纯明暗留给贴图。
+- **核心能力**：保留参考图可见特征、自主设计未展示区域（如侧面与背面）、塑造连续宽面与共面分流、逐束验证发流路径与层序穿插，并交付可编辑的 `.blend` 工程。
+- **不适用**：写实毛发梳理（Particle Hair / Hair Curves Grooming）。
+
+---
+
+## 效果展示
+
+以下案例均由本 Skill 驱动 Blender 生成，覆盖短发、长发、猫耳双团子长发、高马尾、侧编发低发髻（盘发），以及 **Tressform vs 3D 扩散模型对比**、**拓扑展示**和**单视图 vs 多视图对比**：
+
+### 1. 侧编发低发髻：Tressform vs 3D 扩散模型（同参考图详细对比）
+*输入：同一张单视图正视参考图 ｜ Tressform 模型：GPT-6.3 Astra（高 / 极高）*
+
+| Tressform · 贴图版（GPT-6.3 Astra 高 / 极高） | Tressform · 灰模 6 视图 |
+| :---: | :---: |
+| ![Tressform 侧编发低发髻 - 贴图版](docs/showcase/braided-side-bun-astra.jpg) | ![Tressform 侧编发低发髻 - 灰模](docs/showcase/braided-side-bun-astra-clay.jpg) |
+| **3D 扩散模型 · GPT-6.3 Astra 重绘贴图** | **3D 扩散模型 · 灰模 6 视图** |
+| ![扩散模型侧编发低发髻 - Astra 重绘贴图](docs/showcase/braided-side-bun-diffusion-retextured.jpg) | ![扩散模型侧编发低发髻 - 灰模](docs/showcase/braided-side-bun-diffusion-clay.jpg) |
+
+**对比要点**：
+- **面数与拓扑量级**：本例中 Tressform 做出的头发仅 **4,280 个四边面**，而扩散模型生成的网格高达**接近 500 万个三角面**，体量差距超过数百倍。
+- **结构与层序清晰度**：Tressform 灰模保持干净的开放薄面分层，背面绕回发流、侧编发、低发髻与丝带边界明确；扩散模型灰模中背面与侧后发束粘连为实心体块，发髻与下垂碎发处存在明显的挤压、穿插与杂乱条带。
+- **脱离贴图后的造型成立度**：即使请 GPT-6.3 Astra 为扩散模型重新绘制贴图，正面观感有所改善，但切到灰模或侧/背面视角仍会暴露底模粘连与不规则起伏；Tressform 在关闭贴图后的纯灰模下造型依然利落成立。
+- **可编辑性与后续管线**：Tressform 输出连续四边面控制网格与未应用细分，便于直接微调轮廓、展开顺流 UV 与绑骨；扩散模型生成的致密网格难以直接做局部修型与干净的分层绑定。
+
+### 2. 猫耳双团子长发（贴图 / 灰模 / 拓扑全展示）
+*输入：单张发型正视图*
+
+| 贴图版（4 视图） | 灰模（4 视图） |
+| :---: | :---: |
+| ![猫耳双团子长发 - 贴图版](docs/showcase/cat-ear-long-hair-textured.jpg) | ![猫耳双团子长发 - 灰模](docs/showcase/cat-ear-long-hair-clay.jpg) |
+
+**拓扑展示（连续开放四边面与宽面分叉）**：
+
+![猫耳双团子长发 - 拓扑展示](docs/showcase/cat-ear-long-hair-topology.jpg)
+
+### 3. 层次波浪长发
+*输入：单张发型正视图 ｜ 模型：GPT-6.3 Astra（高 / 极高）*
+
+![层次波浪长发](docs/showcase/long-wavy-hair-astra.jpg)
+
+### 4. 层次短发（模型效果对比）
+
+| GPT-6.2 Sol（高）· 单张正视图 | GPT-6.3 Astra（高 / 极高）· 单张正视图 |
+| :---: | :---: |
+| ![层次短发 - GPT-6.2 Sol](docs/showcase/short-hair-sol.jpg) | ![层次短发 - GPT-6.3 Astra](docs/showcase/short-hair-astra.jpg) |
+
+### 5. 高马尾（单视图 vs 多视图对比）
+
+> **说明**：当前版本对**多视图参考**的适配仍在完善中，后续会重点更新优化多视图一致性与约束流程。
+
+| 单张正视图制作（GPT-6.3 Astra 高 / 极高） | 多视图参考制作（适配优化中） |
+| :---: | :---: |
+| ![高马尾 - 单视图](docs/showcase/ponytail-single-view-astra.jpg) | ![高马尾 - 多视图](docs/showcase/ponytail-multi-view.png) |
+
+---
+
+## 推荐模型与思考度
+
+- 推荐使用 **GPT-6.3 Astra** 或 **GPT-6.2 Sol**，并将思考度设为 **高（High）及以上**。
+- **简单发型**（比如常规层次短发）：使用 **GPT-6.2 Sol（高）** 即可稳定完成灰模，若想要更好的贴图效果建议再使用GPT-6.3 Astra进行重绘。
+- **复杂发型**（如编发、侧盘发髻、复杂层次长发、高马尾等）：建议使用 **GPT-6.3 Astra（高 / 极高）**，在缺视图空间补全与多轮返工上表现更稳健。
+- 本项目进行过三次迭代，前两版的效果在Gemini-4 Neon上的效果不是很好，本次上传的版本暂未进行过实际测试，目前只建议使用GPT系列。
+- Claude 系列的模型怕被封号，没试过
+---
+
+## 建模流程
+
+Tressform 按任务类型提供四个入口：**新建 / 获准重做**、**续做**、**局部修整**与**只读评审 / 比较**。完整建模按 **A–G** 七个阶段推进，每轮以实际渲染图和几何证据驱动返工：
+
+| 阶段 | 核心内容 | 参考文档 |
+| :---: | --- | --- |
+| **A** | **读图与决策**：区分可见特征、受约束延续区与可自主设计区；关键结构歧义时主动向用户确认 | [plan.md](references/plan.md) |
+| **B** | **发量与主发流**：先设计缺失视角路径，以粗面/引导线同时建立体量与方向，固定可复拍参考机位 | [envelope.md](references/envelope.md) |
+| **C** | **主体宽面**：搭建连续控制排；遇到绕回、藏入再出现、汇聚或换层时逐束建立完整路径 | [surface.md](references/surface.md) · [structure.md](references/structure.md) |
+| **D** | **内部塑形与搭接分叉**：在同流宽面内迁移峰线，按开口与独立运动决定拆分，核查换层带宽与边缘 | [deformation.md](references/deformation.md) · [layers.md](references/layers.md) |
+| **E** | **技术复验**：检查灰模、亮带、拓扑、穿插、截面及同步/镜像重复疑点 | [diagnosis.md](references/diagnosis.md) · [repetition.md](references/repetition.md) |
+| **F** | **艺术验收**：先看图再读报告，分别核验可见还原度、补全设计与跨区衔接，退步即回退 | [artistic-review.md](references/artistic-review.md) |
+| **G** | **材质与交付**：按需完成发流 UV、贴图、实体中性灰设置与重开工程验证 | [delivery.md](references/delivery.md) |
+
+配套后台取证脚本（纯只读、不保存源 `.blend`）提供正交多视图灰模/剪影/亮带/分色渲染、控制边投影、逐束拆解交线与截面 SVG 生成，详见 [evidence.md](references/evidence.md) 与 [trace.md](references/trace.md)。
+
+---
+
+## 环境要求与安装
+
+### 环境要求
+- 本机安装 **Blender**（后台命令行模式运行）。
+- **无需安装第三方 Python 包**：所有脚本均使用 Blender 内置 Python（`bpy`、`bmesh`、`mathutils`、`numpy`）及标准库。
+- 支持 **Windows（PowerShell）**、**macOS（zsh）** 与 **Linux（Bash）**；如 Blender 不在默认 `PATH` 中，可通过环境变量 `BLENDER_BIN` 指定可执行文件绝对路径。
+
+### 安装方式
+
+#### 方式一：交给 Agent 自动安装（推荐）
+
+直接把下面这段提示词发给 **Claude Code / Codex / Antigravity (Agy) / Cursor / DSH** 等任意 Agent Harness，让它自动完成安装与环境核查：
+
+```text
+请帮我安装 Tressform Skill：
+1. 将 https://github.com/Lynays/tressform.git 克隆到当前 Agent 环境对应的 skills 目录，并保持目录名为 tressform（确保 SKILL.md 位于 tressform/SKILL.md，保留 references/、assets/、scripts/ 和 agents/）。
+2. 检查本机是否已安装 Blender（运行 blender --version；若不在 PATH 中，查找常见安装路径并告诉我如何设置 BLENDER_BIN）。
+3. 确认 Skill 已被正确识别后，向我汇报安装路径、Blender 版本以及可以直接开始使用的提示。
+```
+
+#### 方式二：手动克隆安装
+
+将本仓库克隆到你的 Agent Skills 目录，并保持目录名为 `tressform`：
+
+```bash
+# 示例：安装到通用 Agent Skills 目录
+git clone https://github.com/Lynays/tressform.git ~/.agents/skills/tressform
+```
+
+不同 Agent 常见全局 Skills 目录参考：
+- **通用 / 跨工具**：`~/.agents/skills/tressform`
+- **Claude Code**：`~/.claude/skills/tressform`
+- **Codex**：`~/.codex/skills/tressform`
+- **Antigravity (Agy)**：`~/.gemini/antigravity/skills/tressform`
+- **Cursor**：`~/.cursor/skills/tressform`
+
+### 调用示例
+
+```text
+用 $tressform 按附图制作头发，自主设计缺少参考的区域并复核可见特征，完成渲染、检查和返工后交付可编辑的 Blender 文件。
+```
+
+---
+
+## 仓库结构
+
+```text
+tressform/
+├── SKILL.md              # Skill 主入口与 A–G 流程总控
+├── agents/openai.yaml    # Agent 展示名与默认触发提示词
+├── references/           # 各阶段规范、诊断手册、取证与跨平台命令说明
+├── assets/               # 局部造型与常见问题的正反对照示意图（供诊断参考）
+├── scripts/              # Blender 后台取证、渲染、几何检查与辅助建模脚本（GPL-3.0-or-later）
+├── docs/showcase/        # README 效果展示图
+├── LICENSE               # Skill 材料使用许可
+└── scripts/COPYING       # GNU GPL v3 全文
+```
+
+---
+
+## 许可说明
+
+本仓库采用**双许可结构**：
+
+- **Skill 材料**（`SKILL.md`、`agents/`、`references/`、`assets/`、`docs/` 及其他未另行标明许可的原创内容）：适用根目录下的 [LICENSE](LICENSE)。个人和工作室可免费用于学习、创作、接单与交付商业作品（作品本身不受约束）；出售 Skill 材料、捆绑整合进其他项目或将其作为托管服务向第三方提供需事先取得书面授权（请通过本仓库 Issues 联系维护者）。
+- **Python 脚本与 GPL 代码示例**（`scripts/` 目录及文档中标注 `SPDX-License-Identifier: GPL-3.0-or-later` 的代码块）：单独适用 **GPL-3.0-or-later**，全文见 [scripts/COPYING](scripts/COPYING)。
