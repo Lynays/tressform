@@ -1,3 +1,5 @@
+![Tressform](docs/banner.webp)
+
 # Tressform
 
 [简体中文](README.md) | [English](README_EN.md) | 日本語
