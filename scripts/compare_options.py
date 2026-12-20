@@ -146,11 +146,17 @@ def main():
             raise ValueError("Use a new .html output file")
         data = json.loads(args.spec.read_text(encoding="utf-8-sig"))
         html = page(data, args.spec.resolve().parent)
+        output_path = str(args.out.resolve())
         with args.out.open("x", encoding="utf-8") as stream:
             stream.write(html)
-        print(args.out.resolve())
     except (ValueError, OSError, OverflowError) as error:
         parser.error(str(error))
+
+    # A legacy output pipe may not support the path. Leave Blender's stdout settings intact.
+    try:
+        print(output_path)
+    except UnicodeEncodeError:
+        print(output_path.encode("ascii", "backslashreplace").decode("ascii"))
 
 
 if __name__ == "__main__":
