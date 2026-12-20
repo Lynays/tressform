@@ -4,11 +4,11 @@
 
 简体中文 | [English](README_EN.md) | [日本語](README_JA.md)
 
-在 **Blender** 中根据单张或多视图（现在只推荐单视图，目前这个Skill的流程根据实测对多视图的效果会有些许副作用，之后会进行更新优化）参考制作、续做、局部修整或只读评审**风格化连续薄面头发**的 Agent Skill。
+Tressform 是一款 Blender Agent Skill，可根据单张或多视图参考分析、制作、续做、局部修整或只读评审**风格化连续薄面头发**。目前推荐使用单视图参考，多视图的一致性仍在改进中。
 
 > An Agent Skill for building, refining, and reviewing stylized continuous thin-sheet anime hair in Blender from single-view or multi-view references.
 
-- **定位**：开放单层四边面、视觉零厚度、保留可编辑控制网格与未应用细分，将细丝与纯明暗留给贴图。
+- 用开放的单层四边面塑形，保留可编辑控制网格与未应用的细分修改器。影响轮廓或留白的细发可单独建面，纯表面细丝与明暗用贴图表现。
 - **核心能力**：保留参考图可见特征、自主设计未展示区域（如侧面与背面）、塑造连续宽面与共面分流、逐束验证发流路径与层序穿插，并交付可编辑的 `.blend` 工程。
 - **不适用**：写实毛发梳理（Particle Hair / Hair Curves Grooming）。
 
@@ -70,20 +70,23 @@
 - 推荐使用 **GPT-6.3 Astra** 或 **GPT-6.2 Sol**，并将思考度设为 **高（High）及以上**。
 - **简单发型**（比如常规层次短发）：使用 **GPT-6.2 Sol（高）** 即可稳定完成灰模，若想要更好的贴图效果建议再使用GPT-6.3 Astra进行重绘。
 - **复杂发型**（如编发、侧盘发髻、复杂层次长发、高马尾等）：建议使用 **GPT-6.3 Astra（高 / 极高）**，在缺视图空间补全与多轮返工上表现更稳健。
-- 本项目进行过三次迭代，前两版的效果在Gemini-4 Neon上的效果不是很好，本次上传的版本暂未进行过实际测试，目前只建议使用GPT系列。
-- Claude 系列的模型怕被封号，没试过
+- **Gemini-4 Neon** 已用一张侧编发参考图完成灰模测试。它能做出共面分叉，编发仍需检查各股的交替顺序和穿插。
+- **Claude 系列**尚未测试。
+
 ---
 
 ## 建模流程
 
-Tressform 按任务类型提供四个入口：**新建 / 获准重做**、**续做**、**局部修整**与**只读评审 / 比较**。完整建模按 **A–G** 七个阶段推进，每轮以实际渲染图和几何证据驱动返工：
+可以只做**读图与分区**，也可以选择**新建或获准重做**、**续做**、**局部修整**或**只读评审与比较**。完整建模按 **A–G** 推进。先按图划分发束，再看灰模决定哪些共用宽面、哪些局部分叉、哪些需要独立分层。
+
+如果两种解释会明显改变造型，Agent 会按[看图选择](references/choice.md)展示候选路径或同机位灰模。也可以直接委托 Agent 自主取舍。[离线对比工具](scripts/compare_options.py)支持同步放大和切换路径标记，可用 Python 3.9+ 标准库或 Blender 内置 Python 运行。
 
 | 阶段 | 核心内容 | 参考文档 |
 | :---: | --- | --- |
-| **A** | **读图与决策**：区分可见特征、受约束延续区与可自主设计区；关键结构歧义时主动向用户确认 | [plan.md](references/plan.md) |
+| **A** | 沿发束两侧追踪转折与遮挡，区分可见特征、推测和自由设计区域 | [plan.md](references/plan.md) · [visual-analysis.md](references/visual-analysis.md) |
 | **B** | **发量与主发流**：先设计缺失视角路径，以粗面/引导线同时建立体量与方向，固定可复拍参考机位 | [envelope.md](references/envelope.md) |
 | **C** | **主体宽面**：搭建连续控制排；遇到绕回、藏入再出现、汇聚或换层时逐束建立完整路径 | [surface.md](references/surface.md) · [structure.md](references/structure.md) |
-| **D** | **内部塑形与搭接分叉**：在同流宽面内迁移峰线，按开口与独立运动决定拆分，核查换层带宽与边缘 | [deformation.md](references/deformation.md) · [layers.md](references/layers.md) |
+| **D** | 调整峰线和搭接，分别核对网格的分叉位置与参考视角看到的开口 | [deformation.md](references/deformation.md) · [layers.md](references/layers.md) · [分叉对照](references/examples.md#overlap) |
 | **E** | **技术复验**：检查灰模、亮带、拓扑、穿插、截面及同步/镜像重复疑点 | [diagnosis.md](references/diagnosis.md) · [repetition.md](references/repetition.md) |
 | **F** | **艺术验收**：先看图再读报告，分别核验可见还原度、补全设计与跨区衔接，退步即回退 | [artistic-review.md](references/artistic-review.md) |
 | **G** | **材质与交付**：按需完成发流 UV、贴图、实体中性灰设置与重开工程验证 | [delivery.md](references/delivery.md) |
@@ -144,7 +147,7 @@ tressform/
 ├── agents/openai.yaml    # Agent 展示名与默认触发提示词
 ├── references/           # 各阶段规范、诊断手册、取证与跨平台命令说明
 ├── assets/               # 局部造型与常见问题的正反对照示意图（供诊断参考）
-├── scripts/              # Blender 后台取证、渲染、几何检查与辅助建模脚本（GPL-3.0-or-later）
+├── scripts/              # Blender 建模、渲染、几何检查与离线图片对比（GPL-3.0-or-later）
 ├── docs/showcase/        # README 效果展示图
 ├── LICENSE               # Skill 材料使用许可
 └── scripts/COPYING       # GNU GPL v3 全文
