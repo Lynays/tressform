@@ -32,7 +32,7 @@ run_blender_hair_check inspect_repetition.py --tracks tracks.json --mirror 1 0 0
 | 现象 | 读数与限制 | 无设计依据时的动作 |
 |---|---|---|
 | 发根等距、两侧完全镜像 | roots 中的横向间距。mirror 指定镜面法向，origin 指定面上一点，仅比较根梢反射距离 | 从分缝、着力点和遮挡顺序重定分区 |
-| 开口集中、针齿齐排 | notches.along.span 及投影视图。应先剔除非开口极值 | 上游先分化峰线，需要透空处再开叉 |
+| 开口集中、针齿齐排 | notches.along.span 及投影视图。应先剔除非开口极值 | 查峰线、分支搭接和首次见缝的位置。无需用同一排控制三者 |
 | 同步变宽、鼓起和收尖 | width_peaks、bow_peaks 与 width_rms、bow_rms、tail_width_rms。弓高不含正负方向 | 分别调两侧边、峰位和收束区 |
 | 同排转折、层间等距 | turn_peaks、turn_deg_rms、min_vertex_gaps。转角受排距影响，最小距离会跳到另一支撑部位 | 看分色与相邻截面，按支撑分配转折和释放 |
 

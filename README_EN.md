@@ -4,9 +4,9 @@
 
 [简体中文](README.md) | English | [日本語](README_JA.md)
 
-An Agent Skill for creating, continuing, locally refining, or read-only reviewing **stylized continuous thin-sheet hair** in **Blender** from single-view or multi-view references *(single-view is currently recommended—testing shows the current workflow has slight side effects on multi-view inputs, which will be improved in a future update)*.
+Tressform is an Agent Skill for analyzing references and creating, refining, or reviewing **stylized thin-sheet hair** in **Blender**. It works with single-view and multi-view references. We currently recommend a single view while we improve consistency across views.
 
-- **Approach**: Open single-layer quad sheets with zero visual thickness, preserving an editable control cage and unapplied Subdivision Surface modifiers. Fine strands and pure shading are left to textures.
+- Model hair with open, single-layer quad sheets. Keep the control cage editable and subdivision unapplied. Model wisps that change the silhouette or negative space and use textures for surface detail and shading.
 - **Core Capabilities**: Preserve visible reference traits, design unseen angles (such as side and back views), sculpt continuous wide surfaces with coplanar splits, verify strand paths and layer order across views, and deliver editable `.blend` files.
 - **Not For**: Realistic particle hair or Hair Curves grooming.
 
@@ -68,21 +68,23 @@ All examples below were generated in Blender using this Skill, covering short ha
 - Recommended: **GPT-6.3 Astra** or **GPT-6.2 Sol** at **High** reasoning effort or above.
 - **Simpler hairstyles** (e.g., standard layered short hair): **GPT-6.2 Sol (High)** reliably completes the clay model; for higher-quality textures, repainting with **GPT-6.3 Astra** is recommended.
 - **Complex hairstyles** (e.g., braids, side buns, intricate layered long hair, high ponytails): **GPT-6.3 Astra (High / XHigh)** is recommended for stronger 3D inference on unseen angles and multi-pass refinement.
-- This Skill has gone through three iterations. The first two versions did not perform well on **Gemini-4 Neon**, and the current uploaded version has not been tested on it yet—currently only the **GPT series** is recommended.
-- **Claude models** have not been tested (out of concern for account bans).
+- **Gemini-4 Neon** produced shared-sheet forks in a clay test using one side-braid reference. Check the braid for alternating crossings and intersections between strands.
+- **Claude models** have not been tested.
 
 ---
 
 ## Workflow Overview
 
-Tressform supports four entry modes: **New / Approved Redo**, **Continue**, **Local Refinement**, and **Read-Only Review / Comparison**. Full builds follow stages **A–G**, with every pass verified through actual renders and geometry evidence:
+Choose **Reference analysis** for an image-only study, **New build or approved redo**, **Continue**, **Local refinement**, or **Read-only review and comparison**. Full builds follow stages **A–G**. The agent revisits the initial grouping on the clay model and decides when to use a shared sheet, fork a section, or separate layers.
+
+When two readings would lead to visibly different shapes, the agent can [show you the alternatives](references/choice.md) using proposed paths or matched clay views. You can also delegate the choice. The [offline comparison tool](scripts/compare_options.py) supports synchronized zoom and optional path overlays. It runs with the Python 3.9+ standard library or Blender’s bundled Python.
 
 | Stage | Focus | Reference |
 | :---: | --- | --- |
-| **A** | **Reading & Decisions**: Separate visible traits, constrained continuations, and free-design zones; ask the user when structural ambiguity affects key shapes | [plan.md](references/plan.md) |
+| **A** | Trace both edges of a lock through turns and occlusions. Separate visible features from inferred paths and open design choices. | [plan.md](references/plan.md) · [visual-analysis.md](references/visual-analysis.md) |
 | **B** | **Volume & Primary Flow**: Plan missing-view paths first, block out volume and direction together, and lock reproducible reference cameras | [envelope.md](references/envelope.md) |
 | **C** | **Primary Wide Sheets**: Build continuous control rows; trace full strand paths wherever hair wraps, hides/reappears, merges, or switches layers | [surface.md](references/surface.md) · [structure.md](references/structure.md) |
-| **D** | **Internal Shaping & Layering**: Shift ridges inside shared wide sheets, split only for real openings or independent motion, and verify band widths and overlap edges | [deformation.md](references/deformation.md) · [layers.md](references/layers.md) |
+| **D** | Shape ridges and overlaps. Check where the mesh forks and where the gap first appears in the reference view. | [deformation.md](references/deformation.md) · [layers.md](references/layers.md) · [Fork comparison](references/examples.md#overlap) |
 | **E** | **Technical Verification**: Inspect clay renders, specular ribbons, topology, intersections, cross-sections, and unintended repetition/mirroring | [diagnosis.md](references/diagnosis.md) · [repetition.md](references/repetition.md) |
 | **F** | **Artistic Review**: Inspect images before reading metrics; check visible accuracy, inferred regions, and cross-zone transitions, rolling back on regressions | [artistic-review.md](references/artistic-review.md) |
 | **G** | **Materials & Delivery**: Set up flow-aligned UVs, textures, neutral-gray solid viewport display, and reopen-file verification | [delivery.md](references/delivery.md) |
@@ -143,7 +145,7 @@ tressform/
 ├── agents/openai.yaml    # Display name and default trigger prompt
 ├── references/           # Stage guides, diagnostics, evidence & cross-platform CLI docs
 ├── assets/               # Diagnostic comparison figures for local modeling issues
-├── scripts/              # Read-only Blender background render, inspection & helper scripts (GPL-3.0-or-later)
+├── scripts/              # Blender modeling, rendering, geometry checks and offline image comparison (GPL-3.0-or-later)
 ├── docs/showcase/        # Showcase renders for README
 ├── LICENSE               # License for Skill materials
 └── scripts/COPYING       # Full GNU GPL v3 text
