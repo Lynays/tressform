@@ -61,6 +61,10 @@ Tressform は、リファレンス画像を読み取り、**Blender** で連続�
 ### 2. サイド編み込み低めお団子ヘア：Tressform vs 3D 拡散モデル（同一リファレンス比較）
 *入力：同一の正面単一視点リファレンス ｜ Tressform 使用モデル：GPT-6.3 Astra（高 / 極高）*
 
+| リファレンス画像（正面単一視点） |
+| :---: |
+| ![サイド編み込み低めお団子 - リファレンス](docs/showcase/braided-side-bun-ref.png) |
+
 | Tressform・テクスチャ版（GPT-6.3 Astra 高 / 極高） | Tressform・クレイ 6 視点 |
 | :---: | :---: |
 | ![Tressform サイド編み込みお団子 - テクスチャ版](docs/showcase/braided-side-bun-astra.jpg) | ![Tressform サイド編み込みお団子 - クレイ](docs/showcase/braided-side-bun-astra-clay.jpg) |
@@ -87,13 +91,15 @@ Tressform は、リファレンス画像を読み取り、**Blender** で連続�
 ### 4. レイヤーウェーブ・ロングヘア
 *入力：正面の単一視点リファレンス ｜ モデル：GPT-6.3 Astra（高 / 極高）*
 
-![レイヤーウェーブ・ロングヘア](docs/showcase/long-wavy-hair-astra.jpg)
+| リファレンス画像（正面単一視点） | 仕上がり（GPT-6.3 Astra 高 / 極高） |
+| :---: | :---: |
+| ![レイヤーウェーブ・ロング - リファレンス](docs/showcase/long-wavy-hair-ref.jpg) | ![レイヤーウェーブ・ロングヘア](docs/showcase/long-wavy-hair-astra.jpg) |
 
 ### 5. レイヤーショートヘア（モデル比較）
 
-| GPT-6.2 Sol（高）・単一正面視点 | GPT-6.3 Astra（高 / 極高）・単一正面視点 |
-| :---: | :---: |
-| ![レイヤーショートヘア - GPT-6.2 Sol](docs/showcase/short-hair-sol.jpg) | ![レイヤーショートヘア - GPT-6.3 Astra](docs/showcase/short-hair-astra.jpg) |
+| リファレンス画像（正面単一視点） | GPT-6.2 Sol（高）・単一正面視点 | GPT-6.3 Astra（高 / 極高）・単一正面視点 |
+| :---: | :---: | :---: |
+| ![レイヤーショート - リファレンス](docs/showcase/short-hair-ref.png) | ![レイヤーショートヘア - GPT-6.2 Sol](docs/showcase/short-hair-sol.jpg) | ![レイヤーショートヘア - GPT-6.3 Astra](docs/showcase/short-hair-astra.jpg) |
 
 ### 6. ハイポニーテール（単一視点 vs 多視点比較）
 

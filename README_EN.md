@@ -61,6 +61,10 @@ All examples below were generated in Blender using this Skill, covering **New vs
 ### 2. Braided Low Side Bun: Tressform vs. 3D Diffusion Model (Same Reference)
 *Input: Same single front-view reference ｜ Tressform Model: GPT-6.3 Astra (High / XHigh)*
 
+| Reference (Single Front View) |
+| :---: |
+| ![Braided Low Side Bun - Reference](docs/showcase/braided-side-bun-ref.png) |
+
 | Tressform · Textured (GPT-6.3 Astra High / XHigh) | Tressform · Clay 6-View |
 | :---: | :---: |
 | ![Tressform Braided Low Side Bun - Textured](docs/showcase/braided-side-bun-astra.jpg) | ![Tressform Braided Low Side Bun - Clay](docs/showcase/braided-side-bun-astra-clay.jpg) |
@@ -87,13 +91,15 @@ All examples below were generated in Blender using this Skill, covering **New vs
 ### 4. Layered Long Wavy Hair
 *Input: Single front view ｜ Model: GPT-6.3 Astra (High / XHigh)*
 
-![Layered Long Wavy Hair](docs/showcase/long-wavy-hair-astra.jpg)
+| Reference (Single Front View) | Result (GPT-6.3 Astra High / XHigh) |
+| :---: | :---: |
+| ![Layered Long Wavy Hair - Reference](docs/showcase/long-wavy-hair-ref.jpg) | ![Layered Long Wavy Hair](docs/showcase/long-wavy-hair-astra.jpg) |
 
 ### 5. Layered Short Hair (Model Comparison)
 
-| GPT-6.2 Sol (High) · Single Front View | GPT-6.3 Astra (High / XHigh) · Single Front View |
-| :---: | :---: |
-| ![Layered Short Hair - GPT-6.2 Sol](docs/showcase/short-hair-sol.jpg) | ![Layered Short Hair - GPT-6.3 Astra](docs/showcase/short-hair-astra.jpg) |
+| Reference (Single Front View) | GPT-6.2 Sol (High) · Single Front View | GPT-6.3 Astra (High / XHigh) · Single Front View |
+| :---: | :---: | :---: |
+| ![Layered Short Hair - Reference](docs/showcase/short-hair-ref.png) | ![Layered Short Hair - GPT-6.2 Sol](docs/showcase/short-hair-sol.jpg) | ![Layered Short Hair - GPT-6.3 Astra](docs/showcase/short-hair-astra.jpg) |
 
 ### 6. High Ponytail (Single-View vs. Multi-View)
 
