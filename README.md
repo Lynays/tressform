@@ -63,6 +63,10 @@ Tressform 是一款 Blender Agent Skill，可根据单张或多视图参考分�
 ### 2. 侧编发低发髻：Tressform vs 3D 扩散模型（同参考图详细对比）
 *输入：同一张单视图正视参考图 ｜ Tressform 模型：GPT-6.3 Astra（高 / 极高）*
 
+| 参考图（单视图正视） |
+| :---: |
+| ![侧编发低发髻 - 参考图](docs/showcase/braided-side-bun-ref.png) |
+
 | Tressform · 贴图版（GPT-6.3 Astra 高 / 极高） | Tressform · 灰模 6 视图 |
 | :---: | :---: |
 | ![Tressform 侧编发低发髻 - 贴图版](docs/showcase/braided-side-bun-astra.jpg) | ![Tressform 侧编发低发髻 - 灰模](docs/showcase/braided-side-bun-astra-clay.jpg) |
@@ -89,13 +93,15 @@ Tressform 是一款 Blender Agent Skill，可根据单张或多视图参考分�
 ### 4. 层次波浪长发
 *输入：单张发型正视图 ｜ 模型：GPT-6.3 Astra（高 / 极高）*
 
-![层次波浪长发](docs/showcase/long-wavy-hair-astra.jpg)
+| 参考图（单视图正视） | 成品（GPT-6.3 Astra 高 / 极高） |
+| :---: | :---: |
+| ![层次波浪长发 - 参考图](docs/showcase/long-wavy-hair-ref.jpg) | ![层次波浪长发](docs/showcase/long-wavy-hair-astra.jpg) |
 
 ### 5. 层次短发（模型效果对比）
 
-| GPT-6.2 Sol（高）· 单张正视图 | GPT-6.3 Astra（高 / 极高）· 单张正视图 |
-| :---: | :---: |
-| ![层次短发 - GPT-6.2 Sol](docs/showcase/short-hair-sol.jpg) | ![层次短发 - GPT-6.3 Astra](docs/showcase/short-hair-astra.jpg) |
+| 参考图（单视图正视） | GPT-6.2 Sol（高）· 单张正视图 | GPT-6.3 Astra（高 / 极高）· 单张正视图 |
+| :---: | :---: | :---: |
+| ![层次短发 - 参考图](docs/showcase/short-hair-ref.png) | ![层次短发 - GPT-6.2 Sol](docs/showcase/short-hair-sol.jpg) | ![层次短发 - GPT-6.3 Astra](docs/showcase/short-hair-astra.jpg) |
 
 ### 6. 高马尾（单视图 vs 多视图对比）
 
