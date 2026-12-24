@@ -14,6 +14,16 @@ Tressform 是一款 Blender Agent Skill，可根据单张或多视图参考分�
 
 ---
 
+## V0.3 基础发流与发片造型
+
+- **[基础发流](references/flow.md)**　每个主要发区都先用粗形交代来向、转折、体积和落点。关掉引导线与点缀，再从不同角度检查发流能否跨过接缝。
+- **[发片造型图解](references/strand-design.md)**　从左右两侧边缘设计控制排。八组图例比较宽度、扭转、弓高、峰线、纵深、收势、排距和层次。下载后在浏览器打开[离线图册](assets/strand-guide.html)，勾选“先只看正面”试着判断侧面形状。
+- **单片与局部实验**　可以只制作一片刘海或一段发梢。按区域选择直接排点、自写程序或手工修形，用同机位灰模检查变化。
+
+> 试一试　用 $tressform 只做一片刘海，上段饱满，下段翻向侧面，发梢朝外。保留可编辑网格，给我看正面、斜侧和右侧灰模。
+
+---
+
 ## V0.2 更新内容
 
 本次 **V0.2** 更新围绕**开做前的立绘读图、共面分叉控制、关键歧义交互决策**以及**跨模型稳健性**进行了重点升级：
@@ -127,15 +137,15 @@ Tressform 是一款 Blender Agent Skill，可根据单张或多视图参考分�
 
 ## 建模流程
 
-可以只做**读图与分区**，也可以选择**新建或获准重做**、**续做**、**局部修整**或**只读评审与比较**。完整建模按 **A–G** 推进：先按图划分发束，再随灰模决定哪些共用宽面、哪些局部分叉、哪些需要独立分层。
+可以只做**读图与分区**，也可以选择**新建或获准重做**、**单片或局部造型实验**、**续做**、**局部修整**或**只读评审与比较**。完整建模按 **A–G** 推进：先按图划分发束，再随灰模决定哪些共用宽面、哪些局部分叉、哪些需要独立分层。
 
 如果两种解释会明显改变造型，Agent 会按[看图选择](references/choice.md)展示候选路径或同机位灰模，也可直接委托 Agent 自主取舍。[离线对比工具](scripts/compare_options.py)支持同步放大局部和切换路径标记，可用 Python 3.9+ 标准库或 Blender 内置 Python 运行。
 
 | 阶段 | 核心内容 | 参考文档 |
 | :---: | --- | --- |
 | **A** | **读图与视觉分束**：沿发束两侧追踪转折与遮挡，区分可见特征、推测延续与自由设计区域 | [plan.md](references/plan.md) · [visual-analysis.md](references/visual-analysis.md) |
-| **B** | **发量与主发流**：先设计缺失视角路径，以粗面/引导线同时建立体量与方向，固定可复拍参考机位 | [envelope.md](references/envelope.md) |
-| **C** | **主体宽面**：搭建连续控制排；遇到绕回、藏入再出现、汇聚或换层时逐束建立完整路径，并随灰模复议分束 | [surface.md](references/surface.md) · [structure.md](references/structure.md) |
+| **B** | **发量与主发流**　确定各主要发区的来向、转折、体积和落点，用粗形验证，固定可复拍的参考机位 | [envelope.md](references/envelope.md) · [flow.md](references/flow.md) |
+| **C** | **主体宽面**　从两侧边缘设计带宽、截面与扭转。用侧视核对纵深，沿绕回、汇聚和换层处追踪完整路径 | [surface.md](references/surface.md) · [structure.md](references/structure.md) · [strand-design.md](references/strand-design.md) |
 | **D** | **内部塑形与搭接分叉**：调整峰线和搭接，分别核对网格的拓扑分叉排与参考视角首次见缝位置 | [deformation.md](references/deformation.md) · [layers.md](references/layers.md) · [分叉对照](references/examples.md#overlap) |
 | **E** | **技术复验**：检查灰模、亮带、拓扑、穿插、截面及同步/镜像重复疑点 | [diagnosis.md](references/diagnosis.md) · [repetition.md](references/repetition.md) |
 | **F** | **艺术验收**：放下初稿重看原图与灰模，分别核验可见还原度、补全设计与跨区衔接，退步即回退 | [artistic-review.md](references/artistic-review.md) |
