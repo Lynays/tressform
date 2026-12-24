@@ -2,9 +2,9 @@
 
 # Tressform
 
-简体中文 | [English](README_EN.md) | [日本語](README_JA.md)
+简体中文 | [English](README_EN.md) | [日本語](README_JA.md) | [한국어](README_KO.md) · [更新日志 / Changelog](CHANGELOG.md)
 
-Tressform 是一款 Blender Agent Skill，可根据单张或多视图参考分析、制作、续做、局部修整或只读评审**风格化连续薄面头发**。目前推荐使用单视图参考，多视图的一致性仍在改进中。
+Tressform 是一款 Blender Agent Skill，可根据单张或多视图参考分析、制作、续做、局部修整或只读评审**风格化连续薄面头发**，支持整头、局部或单张发片造型（对话中可使用 `/tref` 简称调用）。目前推荐使用单视图参考，多视图的一致性仍在改进中。
 
 > An Agent Skill for analyzing, building, refining, and reviewing stylized continuous thin-sheet anime hair in Blender from single-view or multi-view references.
 
@@ -14,51 +14,71 @@ Tressform 是一款 Blender Agent Skill，可根据单张或多视图参考分�
 
 ---
 
-## V0.2 更新内容
+## V0.3 更新内容
 
-本次 **V0.2** 更新围绕**开做前的立绘读图、共面分叉控制、关键歧义交互决策**以及**跨模型稳健性**进行了重点升级：
+这次 **V0.3** 对**全发区基础发流设计、发片边缘与多角度造型控制、单个发片/局部实验入口**以及对 **DeepSeek 等模型的稳定性**进行了升级（完整历史版本记录与 V0.1 → V0.2 跨模型对比请见 [CHANGELOG.md](CHANGELOG.md)）：
 
-- **完善开做前的立绘视觉分析与分束流程（[visual-analysis.md](references/visual-analysis.md)）**：新增独立的**读图与分区**入口；按**整头 → 中层 → 细节**三种尺度观察原图，沿发束两侧轮廓“从梢回追、从支撑顺查”，结合 T 形遮挡判据区分表面笔触、宽面起伏、共面分叉与独立层；并确立“**保留造型、允许改案**”原则，随灰模实际观感主动修订分束，不再死守初稿片数。
-- **解耦「拓扑分叉」与「可见开口」（[分叉对照](references/examples.md#overlap)）**：分别控制峰线分化、基础网格开叉排与参考视角首次见缝位置，新增同一拓扑下的「较早展开 vs 分后继续搭接」灰模与控制边对照图；同时允许影响外轮廓与脸侧留白的细发单独建面。
-- **新增关键造型歧义「看图选择」与离线对比工具（[choice.md](references/choice.md) · [compare_options.py](scripts/compare_options.py)）**：当局部存在两种会明显改变成品造型的解释时，Agent 可在原图绘制虚线候选路径或输出同机位灰模请用户拍板（也可由用户委托自主决定）；配套零第三方依赖的离线 HTML 对比页，支持同步放大局部与路径开关。
-- **增强跨模型适配与中轻量模型表现**：更清晰的读图步骤与分阶段验收约束显著降低了对超强推理能力的依赖——不仅让旗舰模型（**GPT-6.3 Astra**）做出更丰富的层次与更高的视觉还原度，也让 **Gemini-4 Neon** 以及能力稍弱的 **Gemini Helium（Extra High）** 在复杂编发低发髻上的成模质量实现大幅提升。
+- **基础发流规划扩展至全部主要发区（[flow.md](references/flow.md)）**：从 V0.2 侧重补全未展示区域，扩展到对**每一个主要发区**先用粗形明确来向、转折、体积与落点；在主体阶段关掉引导线与点缀，从多角度检查发流能否顺畅跨过接缝，显著提升了侧面、头顶与背面等非正视角度的结构连贯性。
+- **新增发片的造型图解与 8 组对比图册（[strand-design.md](references/strand-design.md) · [strand-guide.html](assets/strand-guide.html)）**：对于弱一点的模型有些时候不是他们做不出好看的发片，而是他们不知道好看的发片长什么样，于是我加入了这个以指导 Agent 从左右两侧边缘直接布置控制排，通过 8 组灰模与控制网对照图拆解**宽度、扭转、弓高、峰线、纵深、收势、排距与层次**；下载后可用浏览器打开离线图册，勾选「先只看正面」核对正面轮廓与侧面纵深的对应关系。
+- **支持单片 / 局部造型实验与多方法混用**：新增独立的「单片或局部造型实验」入口（例如只试作一片刘海或一段发梢，跳过无关的整头、邻层与材质步骤）；支持按发区灵活选用或混用直接排点、自写几何程序、底层曲面工具与手工修形；同时新增对话简称 `/tref`。
+- **针对 DeepSeek 等模型的实测优化**：更清晰的主发流与边缘控制约束减少了模型在复杂结构上的走弯路与发束杂糅——在 **DeepSeek V4.1 Flash-1214（思考度 Max）** 实测中，不仅成模还原度与结构合理性大幅提升，单次实测耗时也从 V0.2 的 **44 分 47 秒** 缩短至 **20 分 34 秒**（详见下方对比与说明）。
 
 ---
 
 ## 效果展示
 
-以下案例均由本 Skill 驱动 Blender 生成，覆盖**新版 vs 旧版 Skill 跨模型对比**、**Tressform vs 3D 扩散模型对比**、**猫耳双团子长发（含拓扑展示）**、**层次波浪长发**、**层次短发**与**高马尾（单视图 vs 多视图）**：
+以下案例均由本 Skill 驱动 Blender 生成，覆盖 **V0.2 vs V0.3 更新对比（含复杂盘发、侧编发回归与 DeepSeek 实测）**、**Tressform vs 3D 扩散模型对比**、**猫耳双团子长发（含拓扑展示）**、**层次波浪长发**、**层次短发**与**高马尾（单视图 vs 多视图）**（V0.1 → V0.2 跨模型对比归档见 [changelog/v0.2.md](changelog/v0.2.md)）：
 
-### 1. V0.2 更新对比：V0.1 vs V0.2（同一侧编发低发髻单视图参考）
-*输入：同一张单视图正视参考图 ｜ 均为纯灰模 6 视图，左为 V0.1、右为 V0.2*
+### 1. V0.3 更新对比：V0.2 vs V0.3
 
-#### ① GPT-6.3 Astra（High）· 旗舰模型细节与视觉还原度提升
+#### ① 高难度复杂盘发对照（单视图参考 · GPT-6.3 Astra High）
+*输入：结构更复杂、局部层次较难辨别的单视图正视盘发参考图 ｜ 均为纯灰模 6 视图，左为 V0.2、右为 V0.3*
 
-| V0.1（GPT-6.3 Astra） | V0.2（GPT-6.3 Astra High） |
+| 参考图（单视图正视） |
+| :---: |
+| ![复杂盘发 - 参考图](docs/showcase/updo-hair-ref.jpg) |
+
+| V0.2 灰模 6 视图 | V0.3 灰模 6 视图 |
 | :---: | :---: |
-| ![V0.1 - GPT-6.3 Astra 灰模](docs/showcase/braided-side-bun-astra-clay.jpg) | ![V0.2 - GPT-6.3 Astra High 灰模](docs/showcase/braided-side-bun-astra-v2-clay.jpg) |
+| ![复杂盘发 - V0.2 灰模](docs/showcase/updo-hair-astra-v2-clay.jpg) | ![复杂盘发 - V0.3 灰模](docs/showcase/updo-hair-astra-v3-clay.jpg) |
 
-- **变化要点**：相比 V0.1 灰模，V0.2 在**前额刘海分层、脸侧细发与头顶呆毛走势**上细节明显更丰富，侧编发股间交错与低发髻衔接更紧凑立体，背面绕向侧发髻的宽面流向层次更饱满，整体剪影与视觉还原度显著提高。
+- **变化要点**：
+  - **正面观感**：单看正视图，诚实的来说个人其实更喜欢 V0.2 的正面表现，但是侧面等看不到的地方有了更好的提升。
+  - **侧面与头顶提升**：对于正视图未能直接体现的**侧面与顶部**区域，V0.3 带来了极大质量提升——侧面发丝走向更符合逻辑、更加顺滑，细节增多的同时没有产生凌乱感，整体观感反而比 V0.2 更加干净。
+  - **背面结构质变**：V0.2 的背面盘发出现了较明显的崩坏，后脑发丝走向缺少逻辑、形体怪异，盘发位置也错位到了后方；而 V0.3 的背面发丝走向清晰合理，能直观看到后脑头发逐渐汇聚到盘发处、再自然形成扎束感，盘发本身的形体也更加优美。V0.3 WIN
 
-#### ② Gemini-4 Neon · 复杂发型分层与连贯性跃升
+#### ② 侧编发低发髻回归对照（同 V0.2 单视图参考 · GPT-6.3 Astra High）
+*输入：与 V0.2 展示相同的侧编发低发髻单视图参考图 ｜ 纯灰模 6 视图，左为 V0.2、右为 V0.3*
 
-| V0.1（Gemini-4 Neon） | V0.2（Gemini-4 Neon） |
+| V0.2 灰模 6 视图 | V0.3 灰模 6 视图 |
 | :---: | :---: |
-| ![V0.1 - Gemini-4 Neon 灰模](docs/showcase/braided-side-bun-neon-v1-clay.jpg) | ![V0.2 - Gemini-4 Neon 灰模](docs/showcase/braided-side-bun-neon-v2-clay.jpg) |
+| ![侧编发低发髻 - V0.2 灰模](docs/showcase/braided-side-bun-astra-v2-clay.jpg) | ![侧编发低发髻 - V0.3 灰模](docs/showcase/braided-side-bun-astra-v3-clay.png) |
 
-- **变化要点**：V0.1 前额发片偏宽厚僵硬、侧面与背部大块过渡生硬；V0.2 借助更清晰的立绘分束与灰模改案机制，前额与脸侧碎发层次更轻盈分明，背面绕回低发髻的流向连贯自然，顶视与侧视的整体体量也显著收顺。
+- **变化要点**：提升方向与复杂盘发一致——无论是**侧面、背面还是头顶**，V0.3 的整体结构与发流走向都更加清晰、干净，同时发丝层次与局部细节也没有减少。
 
-#### ③ Gemini Helium（Extra High）· 能力稍弱模型的专项优化
+#### ③ DeepSeek 的实际表现（DeepSeek V4.1 Flash-1214 · 思考度 Max）
+*输入：同一侧编发低发髻单视图参考图 ｜ 模型：DeepSeek V4.1 Flash-1214（思考度 Max），左为 V0.2、右为 V0.3*
 
-| V0.1（Gemini Helium Extra High） | V0.2（Gemini Helium Extra High） |
+| V0.2（DeepSeek V4.1 Flash-1214 · Max） | V0.3（DeepSeek V4.1 Flash-1214 · Max） |
 | :---: | :---: |
-| ![V0.1 - Gemini Helium Extra High 灰模](docs/showcase/braided-side-bun-helium-v1-clay.jpg) | ![V0.2 - Gemini Helium Extra High 灰模](docs/showcase/braided-side-bun-helium-v2-clay.jpg) |
+| ![DeepSeek V0.2 灰模](docs/showcase/braided-side-bun-deepseek-v2-clay.jpg) | ![DeepSeek V0.3 灰模](docs/showcase/braided-side-bun-deepseek-v3-clay.jpg) |
 
-- **变化要点**：V0.1 在背面与侧视容易出现鼓胀的整块“圆壳/头盔感”，顶视结构较松散；V0.2 有效消除了背面圆壳，转化为顺势收向低发髻的分层宽面，同时前额与脸侧碎发细节更丰富、侧影轮廓更贴合设定。
+- **质量对比**：V0.2 版本下各区发束基本杂糅成了一团（侧面与背面结构错乱明显）；V0.3 版本的成品还原度明显更高，前后与侧面的发流结构合理得多。
+- **耗时与成本实测**：在 **DeepSeek V4.1 Flash-1214（思考度 Max）** 下，本次实测中 V0.2 总耗时 **44 分 47 秒**，V0.3 总耗时 **20 分 34 秒**，完成速度几乎快了一倍；V0.3 本次单次制作实测 API 费用约 **3–4 元人民币**。
+- **叠甲**：上述 3–4 元的花费仅针对本例这一张发型，其他发型我没有测试；上述执行时间也仅各测试了一次，未做多次重复测试，因此不代表全部情况下都能获得同等幅度的提速。（虽然这句话看起来防御性拉满，但这真的是我手打的。）
+
+<details>
+<summary>展开查看 DeepSeek V0.2 vs V0.3 实测耗时截图</summary>
+
+| V0.2 耗时：44 分 47 秒 | V0.3 耗时：20 分 34 秒 |
+| :---: | :---: |
+| ![DeepSeek V0.2 耗时截图](docs/showcase/braided-side-bun-deepseek-v2-time.jpg) | ![DeepSeek V0.3 耗时截图](docs/showcase/braided-side-bun-deepseek-v3-time.jpg) |
+
+</details>
 
 ---
 
-## V0.1 效果展示
+## 经典案例展示（V0.1）
 
 ### 2. 侧编发低发髻：Tressform vs 3D 扩散模型（同参考图详细对比）
 *输入：同一张单视图正视参考图 ｜ Tressform 模型：GPT-6.3 Astra（高 / 极高）*
@@ -117,25 +137,27 @@ Tressform 是一款 Blender Agent Skill，可根据单张或多视图参考分�
 
 - **主力推荐**：**GPT-6.3 Astra** 或 **GPT-6.2 Sol**，思考度设为 **高（High）及以上**。
   - **简单发型**（如常规层次短发）：**GPT-6.2 Sol（高）** 即可稳定完成灰模；若追求更精致的贴图，建议由 **GPT-6.3 Astra** 重绘。
-  - **复杂发型**（如编发、侧盘发髻、复杂层次长发、高马尾等）：推荐使用 **GPT-6.3 Astra（高 / 极高）**，在立绘细节还原、缺视图空间补全与多轮返工上表现最稳健。
-- **Gemini 系列（新版 Skill 实测可用）**：
-  - **Gemini-4 Neon**：新版 Skill 在复杂侧编发单视图参考上表现大幅提升，能够稳定做出分层与共面分叉；编发类高频交错区域仍建议复核各股的交替顺序与穿插。
-  - **Gemini Helium（极高 / Extra High）**：受益于新版立绘分析与动态分束优化，能力稍弱的模型也能较好完成整体体量、分层与背面绕回（见上方对比图）。
+  - **复杂发型**（如编发、复杂盘发、侧盘发髻、复杂层次长发、高马尾等）：推荐使用 **GPT-6.3 Astra（高 / 极高）**，在立绘细节还原、缺视图空间补全与多轮返工上表现最稳健。
+- **Gemini 系列（V0.2 起实测可用）**：
+  - **Gemini-4 Neon**：在复杂侧编发单视图参考上能够稳定做出分层与共面分叉；编发类高频交错区域仍建议复核各股的交替顺序与穿插（V0.1 → V0.2 对比见 [changelog/v0.2.md](changelog/v0.2.md)）。
+  - **Gemini Helium（极高 / Extra High）**：受益于新版立绘分析与动态分束优化，能力稍弱的模型也能较好完成整体体量、分层与背面绕回。
+- **DeepSeek 系列（V0.3 专项优化）**：
+  - **DeepSeek V4.1 Flash-1214（思考度 Max）**：V0.3 相比 V0.2 在结构合理性与还原度上改善显著，避免发束杂糅成团；在侧编发低发髻单次实测中耗时 **20 分 34 秒**、API 花费约 **3–4 元**（仅单次单案例实测，不同发型耗时与费用可能存在差异）。另外我认为 DeepSeek 做出来的成品仍需要事后人工进行一定调整。如果你本身会建模，并且没有订阅 AI 会员的情况下，那么使用 DeepSeek 或许是不错的选择。
 - **Claude 系列**：怕被封号，没试过。
 
 ---
 
 ## 建模流程
 
-可以只做**读图与分区**，也可以选择**新建或获准重做**、**续做**、**局部修整**或**只读评审与比较**。完整建模按 **A–G** 推进：先按图划分发束，再随灰模决定哪些共用宽面、哪些局部分叉、哪些需要独立分层。
+可以只做**读图与分区**，也可以选择**新建或获准重做**、**单片或局部造型实验**、**续做**、**局部修整**或**只读评审与比较**。完整建模按 **A–G** 推进：先按图划分发束，再随灰模决定哪些共用宽面、哪些局部分叉、哪些需要独立分层。
 
 如果两种解释会明显改变造型，Agent 会按[看图选择](references/choice.md)展示候选路径或同机位灰模，也可直接委托 Agent 自主取舍。[离线对比工具](scripts/compare_options.py)支持同步放大局部和切换路径标记，可用 Python 3.9+ 标准库或 Blender 内置 Python 运行。
 
 | 阶段 | 核心内容 | 参考文档 |
 | :---: | --- | --- |
 | **A** | **读图与视觉分束**：沿发束两侧追踪转折与遮挡，区分可见特征、推测延续与自由设计区域 | [plan.md](references/plan.md) · [visual-analysis.md](references/visual-analysis.md) |
-| **B** | **发量与主发流**：先设计缺失视角路径，以粗面/引导线同时建立体量与方向，固定可复拍参考机位 | [envelope.md](references/envelope.md) |
-| **C** | **主体宽面**：搭建连续控制排；遇到绕回、藏入再出现、汇聚或换层时逐束建立完整路径，并随灰模复议分束 | [surface.md](references/surface.md) · [structure.md](references/structure.md) |
+| **B** | **发量与主发流**：确定各主要发区的来向、转折、体积和落点，用粗形验证，固定可复拍的参考机位 | [envelope.md](references/envelope.md) · [flow.md](references/flow.md) |
+| **C** | **主体宽面**：从两侧边缘设计带宽、截面、扭转与纵深，搭连续控制排；沿绕回、汇聚和换层处追踪完整路径 | [surface.md](references/surface.md) · [structure.md](references/structure.md) · [strand-design.md](references/strand-design.md) |
 | **D** | **内部塑形与搭接分叉**：调整峰线和搭接，分别核对网格的拓扑分叉排与参考视角首次见缝位置 | [deformation.md](references/deformation.md) · [layers.md](references/layers.md) · [分叉对照](references/examples.md#overlap) |
 | **E** | **技术复验**：检查灰模、亮带、拓扑、穿插、截面及同步/镜像重复疑点 | [diagnosis.md](references/diagnosis.md) · [repetition.md](references/repetition.md) |
 | **F** | **艺术验收**：放下初稿重看原图与灰模，分别核验可见还原度、补全设计与跨区衔接，退步即回退 | [artistic-review.md](references/artistic-review.md) |
@@ -183,10 +205,18 @@ git clone https://github.com/Lynays/tressform.git ~/.agents/skills/tressform
 
 ### 调用示例
 
+*(对话中均可用 `/tref` 替代 `$tressform` 作为简称)*
+
 **完整制作（推荐）**：
 
 ```text
-用 $tressform 按参考图制作可编辑的 Blender 发型。根据灰模调整分束，关键造型有歧义时给我看图选择，复查并交付 .blend 文件。
+用 $tressform 按参考图制作可编辑的 Blender 发型。先确定主发流，再塑造发片与层次，关键歧义给我看图选择，复查灰模并交付 .blend 文件。
+```
+
+**单片 / 局部造型实验（V0.3 新增）**：
+
+```text
+用 $tressform 只做一片刘海，上段饱满，下段翻向侧面，发梢朝外。保留可编辑网格，给我看正面、斜侧和右侧灰模。
 ```
 
 **仅做开做前的立绘分析与分区**：
@@ -202,11 +232,13 @@ git clone https://github.com/Lynays/tressform.git ~/.agents/skills/tressform
 ```text
 tressform/
 ├── SKILL.md              # Skill 主入口与 A–G 流程总控
+├── CHANGELOG.md          # 各版本更新简介与历史日志索引（含中/英/日/韩版本）
+├── changelog/            # 各版本详细更新说明与历史对比归档（v0.1 / v0.2 / v0.3）
 ├── agents/openai.yaml    # Agent 展示名与默认触发提示词
-├── references/           # 各阶段规范、视觉分析、看图选择、诊断手册与跨平台 CLI 说明
-├── assets/               # 局部造型、共面分叉与常见问题的正反对照示意图（供诊断参考）
+├── references/           # 各阶段规范、基础发流、发片造型图解、视觉分析、看图选择与诊断手册
+├── assets/               # 发片造型 8 组对比图与离线图册（strand-guide.html）、诊断示意图
 ├── scripts/              # Blender 建模、渲染、几何检查与离线图片对比（GPL-3.0-or-later）
-├── docs/showcase/        # README 效果展示图与新旧版本对比图
+├── docs/showcase/        # README 与历史 Changelog 效果展示及对比图
 ├── LICENSE               # Skill 材料使用许可
 └── scripts/COPYING       # GNU GPL v3 全文
 ```
@@ -217,5 +249,5 @@ tressform/
 
 本仓库采用**双许可结构**：
 
-- **Skill 材料**（`SKILL.md`、`agents/`、`references/`、`assets/`、`docs/` 及其他未另行标明许可的原创内容）：适用根目录下的 [LICENSE](LICENSE)。个人和工作室可免费用于学习、创作、接单与交付商业作品（作品本身不受约束）；出售 Skill 材料、捆绑整合进其他项目或将其作为托管服务向第三方提供需事先取得书面授权（请通过本仓库 Issues 联系维护者）。
+- **Skill 材料**（`SKILL.md`、`agents/`、`references/`、`assets/`、`docs/`、`changelog/` 及其他未另行标明许可的原创内容）：适用根目录下的 [LICENSE](LICENSE)。个人和工作室可免费用于学习、创作、接单与交付商业作品（作品本身不受约束）；出售 Skill 材料、捆绑整合进其他项目或将其作为托管服务向第三方提供需事先取得书面授权（请通过本仓库 Issues 联系维护者）。
 - **Python 脚本与 GPL 代码示例**（`scripts/` 目录及文档中标注 `SPDX-License-Identifier: GPL-3.0-or-later` 的代码块）：单独适用 **GPL-3.0-or-later**，全文见 [scripts/COPYING](scripts/COPYING)。
