@@ -12,16 +12,6 @@ Tressform is an Agent Skill for analyzing references and creating, continuing, l
 
 ---
 
-## V0.3 Hair Flow and Strand Shaping
-
-- **[Primary flow](references/flow.md)** — Block out the direction, turns, volume, and endpoint of each major section. Hide guides and accents to check how the flow crosses seams from different angles.
-- **[Strand shaping](references/strand-design.md)** — Use both edges to place control rows. Eight illustrated studies cover width, twist, arch height, ridges, depth, tips, row spacing, and layering. Open the [offline guide](assets/strand-guide.html) locally and check the box to predict the side view from the front.
-- **Single-sheet studies** — Work on one lock or tip in isolation. Use direct mesh edits, custom code, or a mix of both, then check the shape from matching camera angles.
-
-> Try this prompt — Use $tressform to model just one lock of bangs. Keep the upper section full, twist the lower section sideways, and flick the tip outward. Keep the mesh editable and show front, oblique, and right-side clay views.
-
----
-
 ## V0.2 Update Highlights
 
 **V0.2** strengthens **pre-modeling reference analysis**, **coplanar fork control**, **interactive visual disambiguation**, and **cross-model robustness**:
@@ -135,15 +125,15 @@ All examples below were generated in Blender using this Skill, covering **New vs
 
 ## Workflow Overview
 
-Choose **Reference analysis** for an image-only study, **New build or approved redo**, **Single-sheet or local study**, **Continue**, **Local refinement**, or **Read-only review and comparison**. Full builds follow stages **A–G**: start with visual grouping on the reference, then revisit the plan on the clay model to decide where to share a wide sheet, fork a section, or separate layers.
+Choose **Reference analysis** for an image-only study, **New build or approved redo**, **Continue**, **Local refinement**, or **Read-only review and comparison**. Full builds follow stages **A–G**: start with visual grouping on the reference, then revisit the plan on the clay model to decide where to share a wide sheet, fork a section, or separate layers.
 
 When two readings would lead to visibly different shapes, the agent can [show you the alternatives](references/choice.md) using proposed paths or matched clay views, or you can delegate the choice. The [offline comparison tool](scripts/compare_options.py) supports synchronized zoom and optional path overlays using only the Python 3.9+ standard library or Blender's bundled Python.
 
 | Stage | Focus | Reference |
 | :---: | --- | --- |
 | **A** | **Reading & Visual Grouping**: Trace both edges of a lock through turns and occlusions; separate visible features, inferred continuations, and free-design zones | [plan.md](references/plan.md) · [visual-analysis.md](references/visual-analysis.md) |
-| **B** | **Volume and primary flow** — Block out each major section from its origin through its turns to its endpoint. Set up reproducible camera views. | [envelope.md](references/envelope.md) · [flow.md](references/flow.md) |
-| **C** | **Primary sheets** — Shape width, cross-section, and twist from both edges. Check depth from the side and trace the full path through turns, merges, and layer changes. | [surface.md](references/surface.md) · [structure.md](references/structure.md) · [strand-design.md](references/strand-design.md) |
+| **B** | **Volume & Primary Flow**: Plan missing-view paths first, block out volume and direction together, and lock reproducible reference cameras | [envelope.md](references/envelope.md) |
+| **C** | **Primary Wide Sheets**: Build continuous control rows; trace full strand paths wherever hair wraps, hides/reappears, merges, or switches layers, and revisit grouping on clay | [surface.md](references/surface.md) · [structure.md](references/structure.md) |
 | **D** | **Internal Shaping & Layering**: Adjust ridges and overlaps; separately verify where the mesh forks and where the gap first opens in the reference view | [deformation.md](references/deformation.md) · [layers.md](references/layers.md) · [Fork comparison](references/examples.md#overlap) |
 | **E** | **Technical Verification**: Inspect clay renders, specular ribbons, topology, intersections, cross-sections, and unintended repetition/mirroring | [diagnosis.md](references/diagnosis.md) · [repetition.md](references/repetition.md) |
 | **F** | **Artistic Review**: Put aside the initial plan and re-inspect the clean reference alongside clay renders; check visible accuracy, inferred regions, and cross-zone transitions | [artistic-review.md](references/artistic-review.md) |
