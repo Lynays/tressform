@@ -6,6 +6,17 @@ This index summarizes each Tressform release. Click any version title to view it
 
 ---
 
+## [V0.4](changelog/v0.4_EN.md) (2026-12-28)
+
+- **Three-Stage Visual Review & Targeted Rework ([visual-review.md](references/visual-review.md))**: Adds mandatory multi-angle visual review across base volume, assembled layers, and final delivery—choosing targeted edits, re-grouping, or local rebuilds based on visible issues and re-shooting matched full-layer angles afterward.
+- **Stronger Artistic Review ([artistic-review.md](references/artistic-review.md))**: Reads the clean full-layer clay model independently before checking the reference; adds explicit checks for sculptural improvement headroom and net-visible-gain validation on trial copies.
+- **Automated Occlusion Analysis & Isolation Tooling (`render_views.py --review` · [visual_review.py](scripts/visual_review.py))**: Read-only scene snapshots output full clay, part-ID color renders, automatic foreground occluder detection (`--watch` / `--candidates`), grouped temporary hiding (`--lift`), and a local `review.html` viewer plus `review.json` logs.
+- **Major-Change Visual Approval & Multi-View A/B/C Comparisons ([choice.md](references/choice.md) · [compare_options.py](scripts/compare_options.py))**: Clearly separates routine fixes from major design changes requiring visual approval on trial copies; expands offline comparisons to 2 or 3 options across multiple views with per-view zoom regions, and improves handling of complex layered character hairstyles.
+
+👉 Full release notes: [changelog/v0.4_EN.md](changelog/v0.4_EN.md) ｜ V0.4 comparisons: [README_EN.md](README_EN.md#showcase)
+
+---
+
 ## [V0.3](changelog/v0.3_EN.md) (2026-12-24)
 
 - **Primary Hair Flow Across All Major Regions ([flow.md](references/flow.md))**: Extends coarse flow planning from unseen regions to every major hair zone, dramatically improving side, top, and back-view structure and cleanliness.
@@ -13,7 +24,7 @@ This index summarizes each Tressform release. Click any version title to view it
 - **Single-Strand / Local Experiments & Hybrid Workflows**: Adds a dedicated entry mode for single-strand or local experiments, supports mixing direct vertex placement, procedural scripts, surface tools, and manual sculpting, and introduces the `/tref` shorthand.
 - **Real-World DeepSeek Improvements**: On DeepSeek V4.1 Flash-1214 (Max reasoning), V0.3 delivers much cleaner, more faithful structure while cutting single-run build time from 44m 47s down to 20m 34s.
 
-👉 Full release notes: [changelog/v0.3_EN.md](changelog/v0.3_EN.md) ｜ V0.3 comparisons: [README_EN.md](README_EN.md#showcase)
+👉 Full release notes & V0.2 vs. V0.3 comparisons (including DeepSeek benchmarks): [changelog/v0.3_EN.md](changelog/v0.3_EN.md)
 
 ---
 
