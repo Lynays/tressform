@@ -102,6 +102,13 @@ def main():
     filt.add_argument('--study', action='append', metavar='MESH',
                       help='Repeat for a local group. Render context, solos and triangle intersections.')
     ap.add_argument('--flow', type=Path, help='JSON list of labeled control edge chains to project')
+    ap.add_argument('--review', action='store_true', help='Full clay, parts and occlusion comparisons')
+    selection = ap.add_mutually_exclusive_group()
+    selection.add_argument('--watch', action='append', metavar='MESH',
+                           help='Find foreground meshes covering this target. Repeat for a group.')
+    selection.add_argument('--lift', action='append', metavar='MESH',
+                           help='Temporarily hide these exact meshes together during review.')
+    ap.add_argument('--candidates', type=int, help='Number of automatic review candidates per view (default 1)')
     ap.add_argument('--frame-from', type=Path, help='Reuse the previous manifest.json framing')
     ap.add_argument('--front', type=float, nargs=3, help='Vector pointing toward front viewer')
     ap.add_argument('--up', type=float, nargs=3)
@@ -138,6 +145,18 @@ def main():
         ap.error('No mesh selected in the active view layer. Check visibility or --include-hidden.')
     if a.flow and (a.study or a.style != 'clay'):
         ap.error('--flow uses the default clay style without --study.')
+    if a.review:
+        if a.style != 'clay' or a.study or a.only or a.hide or a.flow:
+            ap.error('--review starts with the full clay view. Omit --study, --only, --hide and --flow.')
+        targets = a.watch or a.lift or []
+        if len(set(targets)) != len(targets) or not set(targets) <= available:
+            ap.error('Use distinct available hair meshes for --watch or --lift.')
+        if a.lift and set(a.lift) == available:
+            ap.error('Keep at least one hair mesh in the comparison.')
+        if a.candidates is not None and (a.candidates < 1 or a.lift):
+            ap.error('--candidates must be positive and cannot be combined with --lift.')
+    elif a.watch or a.lift or a.candidates is not None:
+        ap.error('Use --review with --watch, --lift or --candidates.')
     if guide:
         guide.hide_viewport = False
         guide.hide_set(False)
@@ -167,7 +186,7 @@ def main():
     copies = [snapshot(layer.objects[name], graph, scene, False) for name in names]
     by_name = dict(zip(names, copies))
     legend = {}
-    if a.style == 'parts':
+    if a.style == 'parts' or a.review:
         # Use object names so isolating a layer does not recolor the other objects.
         for name, ob in zip(names, copies):
             token = hashlib.sha256(name.encode('utf-8')).digest()
@@ -175,8 +194,7 @@ def main():
             rgb = colorsys.hsv_to_rgb(hue, .52+.28*token[4]/255, .52+.38*token[5]/255)
             legend[name] = '#' + ''.join(f'{round(x*255):02x}' for x in rgb)
             ob.color = tuple((x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) for x in rgb)+(1,)
-    if guide:
-        snapshot(guide, graph, scene, True)
+    guide_copy = snapshot(guide, graph, scene, True) if guide else None
     scene.view_layers[0].update()
     if a.frame_from:
         frame = json.loads(a.frame_from.read_text(encoding='utf-8'))['framing']
@@ -213,6 +231,10 @@ def main():
     scene.view_settings.view_transform = 'Standard'
     scene.display.render_aa = '8'
     light = shading(scene, a.style, guide)
+    if a.review:
+        part_colors = {name: tuple(obj.color) for name, obj in by_name.items()}
+        for obj in copies:
+            obj.color = (0.58, 0.58, 0.58, 1)
     metrics = {}
     for name, ob in zip(names, copies):
         mat = ob.matrix_world
@@ -260,6 +282,11 @@ def main():
     if a.study:
         helper['study'](scene, by_name, a.study, a.out, meta, camera_at, render)
         meta['study'] = 'study.json'
+    if a.review:
+        import runpy
+        review = runpy.run_path(str(Path(__file__).with_name('visual_review.py')))['review']
+        review(scene, by_name, guide_copy, part_colors, a, meta, camera_at, render, shading)
+        meta['review'] = 'review.json'
     if legend:
         from html import escape
         swatches = ''.join(f'<li style="border-left:24px solid {c};padding:5px 10px;margin:5px">{escape(n)}</li>'

@@ -1,4 +1,4 @@
 interface:
   display_name: "Tressform · Blender 连续薄面头发"
-  short_description: "从参考图设计主发流与单张发片，按多角度灰模调整带宽、转面与分层"
-  default_prompt: "用 $tressform 按参考图制作可编辑的 Blender 发型。先确定主发流，再塑造发片与层次，关键歧义给我看图选择，复查灰模并交付 .blend 文件。"
+  short_description: "设计发流与发片，用多角度灰模检查遮挡并修形，重大改案看图选择"
+  default_prompt: "用 $tressform 按参考图制作可编辑的 Blender 发型。用多角度灰模检查发流、遮挡与衔接，主动修正问题，关键歧义和重大改案先给我看图选择，复查后交付 .blend 文件。"

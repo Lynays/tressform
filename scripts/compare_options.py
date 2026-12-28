@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # See COPYING in this directory. Distributed without warranty.
-"""Make a local A/B decision page from stills or proposed paths. Standard library only."""
+"""Make a local A/B or A/B/C decision page from stills or proposed paths. Standard library only."""
 import argparse
 import base64
 from html import escape
@@ -58,64 +58,90 @@ def routes(paths):
     return '<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">' + "".join(curves) + "</svg>"
 
 
+def zoom_transform(focus):
+    if not isinstance(focus, list) or len(focus) != 3:
+        raise ValueError("focus must be [x,y,zoom]")
+    x, y, zoom = coordinate(focus[0]), coordinate(focus[1]), coordinate(focus[2], 1.1, 6)
+
+    def offset(c):
+        return 100 * max(1 - zoom, min(0, 0.5 - zoom * c))
+
+    return f"translate({offset(x):.5f}%,{offset(y):.5f}%) scale({zoom})"
+
+
 def page(spec, folder):
     if not isinstance(spec, dict):
         raise ValueError("Expected a JSON object")
     question = caption(spec, "question")
-    reference = spec.get("reference")
-    pictures = {}
-    cards = []
-    have_routes = False
-    choices = []
-    for key, label in (("reference", "参考"), ("a", "A"), ("b", "B")):
-        if key == "reference":
-            if reference is None:
-                continue
-            obj = {"image": reference, "title": "原图", "effect": "先看原图，再对照两种走向。"}
-        else:
-            obj = spec.get(key)
-            if not isinstance(obj, dict):
-                raise ValueError(f"Missing option {key}")
-        title, effect = caption(obj, "title"), caption(obj, "effect")
-        filename = obj.get("image", reference)
+    keys = ("a", "b", "c") if "c" in spec else ("a", "b")
+    compare = "views" in spec
+    views = spec.get("views", [{}])
+    if not isinstance(views, list) or not views:
+        raise ValueError("views must contain at least one named comparison")
+    if compare and "reference" in spec:
+        raise ValueError("Use reference with the single view layout")
+    pictures, labels, signatures = {}, {}, {}
+    for key in keys:
+        option = spec.get(key)
+        if not isinstance(option, dict):
+            raise ValueError(f"Missing option {key}")
+        if compare and ("image" in option or "paths" in option):
+            raise ValueError("Specify images in views only for a multi-view comparison")
+        labels[key] = (caption(option, "title"), caption(option, "effect"))
+        signatures[key] = []
+
+    def picture(filename):
         if not isinstance(filename, str) or not filename.strip():
-            raise ValueError(f"Missing image for {key}")
+            raise ValueError("Each view needs an image for every option")
         file = (folder / filename).resolve(strict=True)
         if file not in pictures:
             pictures[file] = image_uri(file)
-        overlay = routes(obj.get("paths", []))
-        have_routes |= bool(overlay)
-        if key != "reference":
-            if reference and file == (folder / reference).resolve() and not overlay:
-                raise ValueError("A proposed reading of the original needs paths")
-            choices.append((file, overlay))
-        cards.append(f"""<article><h2><b>{label}</b>{title}</h2>
-<div class="window"><div class="stack"><img src="{pictures[file]}" alt="{label} · {title}">{overlay}</div></div>
+        return pictures[file]
+
+    reference = picture(spec["reference"]) if spec.get("reference") is not None else None
+    have_routes = False
+    sections = []
+    for view in views:
+        if not isinstance(view, dict):
+            raise ValueError("Each view must be an object")
+        if compare and "c" in view and "c" not in keys:
+            raise ValueError("Missing option c")
+        heading = f'<h2>{caption(view,"title")}</h2>' if compare else ""
+        zoom = zoom_transform(view.get("focus", spec.get("focus", [.5, .5, 2])))
+        cards = []
+        for key in (("reference",) if reference else ()) + keys:
+            if key == "reference":
+                label, title, effect, uri, overlay = "参考", "原图", "对照候选走向。", reference, ""
+            else:
+                label = key.upper()
+                title, effect = labels[key]
+                option = spec[key]
+                uri = picture(view.get(key) if compare else option.get("image", spec.get("reference")))
+                overlay = routes(option.get("paths", []))
+                have_routes |= bool(overlay)
+                if reference == uri and not overlay:
+                    raise ValueError("Proposed readings of the original need paths")
+                signatures[key].append((uri, overlay))
+            cards.append(f"""<article><h3><b>{label}</b>{title}</h3>
+<div class="window"><div class="stack"><img src="{uri}" alt="{label} · {title}">{overlay}</div></div>
 <p>{effect}</p></article>""")
-    (first, first_overlay), (second, second_overlay) = choices
-    if first_overlay == second_overlay and pictures[first] == pictures[second]:
-        raise ValueError("Supply two visually distinct alternatives")
-    focus = spec.get("focus", [0.5, 0.5, 2])
-    if not isinstance(focus, list) or len(focus) != 3:
-        raise ValueError("focus must be [x,y,zoom]")
-    x, y, zoom = coordinate(focus[0]), coordinate(focus[1]), coordinate(focus[2], 1.1, 6)
-    # Keep the view inside the image when the point of interest is near its edge.
-    def offset(c):
-        return 100 * max(1 - zoom, min(0, 0.5 - zoom * c))
-    transformation = f"translate({offset(x):.5f}%,{offset(y):.5f}%) scale({zoom})"
+        sections.append(f'{heading}<section style="--zoom:{zoom}">{"".join(cards)}</section>')
+    if len({tuple(sig) for sig in signatures.values()}) != len(keys):
+        raise ValueError("Options must differ in at least one view")
+    letters = "、".join(k.upper() for k in keys)
     marks = ('<input type="checkbox" id="routes" checked><label for="routes"> 显示虚线推测路径</label>'
              if have_routes else "")
     return f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
 <title>{question}</title><style>{CSS}
-#detail:checked ~ section .stack {{transform:{transformation}}}
+#detail:checked ~ section .stack {{transform:var(--zoom)}}
 section {{grid-template-columns:repeat({len(cards)},minmax(0,1fr))}}
 @media(max-width:740px){{section{{grid-template-columns:1fr}}}}
 </style><main><header>TRESSFORM　/　造型对照</header><h1>{question}</h1>
 <input type="checkbox" id="detail"><label for="detail"> 同步放大局部</label> {marks}
-<section>{''.join(cards)}</section>
-<footer>请回到对话中回答 A、B，或描述你想保留的部分。这里的开关只用于看图。</footer>
+{''.join(sections)}
+<footer>请回到对话中回答 {letters}，或描述你想保留的部分。这里的开关只用于看图。</footer>
 </main></html>"""
 
 
@@ -125,8 +151,8 @@ main{max-width:1500px;margin:auto;padding:3vw}header{letter-spacing:.125em;font-
 h1{font-size:clamp(20px,2.5vw,32px);margin:6px 0 14px}input{accent-color:#493a98;cursor:pointer}
 label{font-size:15px;cursor:pointer;margin-right:16px}section{display:grid;gap:16px;margin:20px 0}
 article{overflow:hidden;background:white;border-radius:14px;border:1px solid #d9daea}
-h2{font-size:18px;margin:14px 16px}b{padding:3px 9px;background:#e7e8ee;border-radius:6px;margin-right:10px}
-article:nth-last-child(2) b{background:#d1f3ef;color:#125654}article:last-child b{background:#e9e1ff;color:#553495}
+h2{font-size:20px;margin:26px 0 0}h3{font-size:18px;margin:14px 16px}b{padding:3px 9px;background:#e7e8ee;border-radius:6px;margin-right:10px}
+b{background:#e5eaf8;color:#35457b}
 p{margin:14px 18px}footer{color:#565976;font-size:14px}.window{overflow:hidden;background:#f8f8fa}
 .stack{position:relative;transform-origin:0 0}img{display:block;width:100%;height:auto}
 svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
