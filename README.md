@@ -26,6 +26,8 @@ Tressform 是一款 Blender Agent Skill，可根据单张或多视图参考分�
 - **重大改案「看图选择」与三方案多视角对比页升级（[choice.md](references/choice.md) · [compare_options.py](scripts/compare_options.py)）**：明确区分普通修正（自主处理）与重大改案（推翻已有主形、改标志性轮廓/主发流/换层顺序或改善一处却牺牲另一处重要特征时，保留原版 A、在副本试改 B，展示全层前后图与邻角由用户决定）；离线对比工具扩展支持 **A/B 或 A/B/C 三方案**以及**多视角独立同步局部放大**。
 - **复杂发型处理优化**：以《鸣潮》两位结构复杂的角色发型（西格莉卡、心）做示范，V0.4 在发流合理性、层次细节丰富度以及背面/头饰衔接上都有明显进步。
 
+> **关于过往版本**：另外我会把各个版本的 Skill Zip 包都挂到 [Releases](https://github.com/Lynays/tressform/releases) 里，如果你觉得哪次更新可能有负优化，随时都可以去下载过往版本。
+
 ---
 
 ## 效果展示
@@ -171,7 +173,11 @@ Tressform 是一款 Blender Agent Skill，可根据单张或多视图参考分�
 3. 确认 Skill 已被正确识别后，向我汇报安装路径、Blender 版本以及可以直接开始使用的提示。
 ```
 
-#### 方式二：手动克隆安装
+#### 方式二：从 Releases 下载精简 Zip 包（免 Git）
+
+打开 [Releases 页面](https://github.com/Lynays/tressform/releases)，下载对应版本的 `tressform-vX.X-skill.zip`（例如最新版 `tressform-v0.4-skill.zip`，也可按需选择历史版本），解压后直接把里面的 `tressform/` 文件夹复制到下方对应的 Agent Skills 目录即可使用。
+
+#### 方式三：手动克隆安装
 
 将本仓库克隆到你的 Agent Skills 目录，并保持目录名为 `tressform`：
 

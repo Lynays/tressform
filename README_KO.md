@@ -26,6 +26,8 @@ Tressform은 단일 뷰 또는 멀티 뷰 레퍼런스를 바탕으로 **Blender
 - **중대 변경 시각적 선택 및 다각도 3안 비교 페이지 업그레이드([choice.md](references/choice.md) · [compare_options.py](scripts/compare_options.py))**: 일반 수정(자율 처리)과 중대 변경(기존 주요 형태·상징 실루엣·주 흐름·레이어 순서를 바꾸거나 다른 핵심 특징을 희생하는 경우 원본 A를 유지하고 복사본에서 B를 시험 제작해 전후 전체 뷰와 대가가 드러나는 인접 각도를 보여준 뒤 사용자 결정 대기)을 명확히 구분했습니다. 오프라인 비교 도구는 **A/B 또는 A/B/C 3안**과 **다각도 개별 동기화 확대 영역**을 지원합니다.
 - **복잡한 캐릭터 헤어 처리 최적화**: 《명조》의 구조가 복잡한 두 캐릭터 헤어(시그리카, 신)를 시범 사례로 비교했을 때, V0.4에서 디테일, 머리카락 흐름의 합리성, 뒷면 및 장식 연결 완성도가 뚜렷하게 향상되었습니다.
 
+> **이전 버전 안내**: 참고로 각 버전의 Skill Zip 패키지를 모두 [Releases](https://github.com/Lynays/tressform/releases)에 올려둘 예정이니, 특정 업데이트가 오히려 역체감(너프)이 난다고 느껴지면 언제든 이전 버전을 내려받아 쓰셔도 됩니다.
+
 ---
 
 ## 결과물 쇼케이스
@@ -171,7 +173,11 @@ Tressform Skill을 설치해 주세요:
 3. Skill이 정상 인식되었는지 확인한 뒤 설치 경로와 감지된 Blender 버전을 보고해 주세요.
 ```
 
-#### 방법 2: 수동 클론 설치
+#### 방법 2: Releases에서 경량 Zip 다운로드 (Git 불필요)
+
+[Releases 페이지](https://github.com/Lynays/tressform/releases)에서 원하는 버전의 `tressform-vX.X-skill.zip`(예: 최신 `tressform-v0.4-skill.zip` 또는 이전 버전)을 내려받아 압축을 푼 뒤, 안의 `tressform/` 폴더를 아래의 Agent skills 디렉터리에 그대로 넣으면 바로 사용할 수 있습니다.
+
+#### 방법 3: 수동 클론 설치
 
 사용 중인 Agent의 skills 디렉터리에 `tressform` 폴더명으로 클론합니다:
 

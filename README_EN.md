@@ -24,6 +24,8 @@ Tressform is an Agent Skill for analyzing references and creating, continuing, l
 - **Major-Change Visual Approval & Multi-View A/B/C Comparisons ([choice.md](references/choice.md) · [compare_options.py](scripts/compare_options.py))**: Clearly separates routine fixes (handled autonomously) from major design changes (overturning primary shapes, iconic silhouettes, main flow, layer order, or trading off another key feature—keep baseline A, test B on a copy, show full-layer before/after views and tradeoff angles for explicit user sign-off). The offline comparison page now supports **2 or 3 options (A/B/C)** across **multiple views with independent per-view zoom regions**.
 - **Better Handling of Complex Character Hairstyles**: Demonstrated on two intricate *Wuthering Waves* character hairstyles (*Sigrika* and *Hsin*), showing noticeably richer detail, cleaner back-view continuity, and more logical strand flow in V0.4.
 
+> **Past Versions**: I'll also upload the ready-to-use Skill zip for every version to [Releases](https://github.com/Lynays/tressform/releases)—if you ever feel a newer update is a regression for your workflow, you can grab an older version anytime.
+
 ---
 
 ## Showcase
@@ -169,7 +171,11 @@ Please install the Tressform skill for me:
 3. Confirm that the skill is loaded and ready, then report the install path and detected Blender version.
 ```
 
-#### Option 2: Manual Installation
+#### Option 2: Download the Skill Zip from Releases (No Git Required)
+
+Visit the [Releases page](https://github.com/Lynays/tressform/releases) and download `tressform-vX.X-skill.zip` for the version you want (e.g., `tressform-v0.4-skill.zip`, or any older release). Unzip it and drop the `tressform/` folder directly into your agent's skills directory listed below.
+
+#### Option 3: Manual Git Clone
 
 Clone this repository into your agent's skills directory as `tressform`:
 
