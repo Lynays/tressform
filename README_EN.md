@@ -10,6 +10,8 @@ Tressform is an Agent Skill for analyzing references and creating, continuing, l
 - **Core Capabilities**: Preserve visible reference traits, design unseen angles (such as side and back views), sculpt continuous wide surfaces with coplanar splits, run multi-angle visual reviews for occlusion and transitions, and deliver editable `.blend` files.
 - **Not For**: Realistic particle hair or Hair Curves grooming.
 
+**Quick Navigation**: [V0.4 Highlights](#v04-update-highlights) · [V0.4 Showcase](#showcase) · [V0.1 Classic Showcases](#classic-showcases-v01) · [Recommended Models](#recommended-models--reasoning-effort) · [Workflow](#workflow-overview) · [Installation](#requirements--installation) · [Repository Structure](#repository-structure) · [Licensing](#licensing) · [Changelog](CHANGELOG_EN.md)
+
 ---
 
 ## V0.4 Update Highlights
@@ -54,7 +56,7 @@ All examples below were procedurally generated in Blender using this Skill, cove
 | :---: | :---: |
 | ![Complex Updo - V0.3 Clay](docs/showcase/updo-hair-astra-v3-retest-clay.jpg) | ![Complex Updo - V0.4 Clay](docs/showcase/updo-hair-astra-v4-clay.jpg) |
 
-- **Notes**: First, why didn't I compare against the older V0.3 render? Honestly, it feels like my GPT-6.3 Astra got nerfed lately—using the exact same V0.3 skill and the exact same reference image, I just couldn't get it to reproduce the result from the V0.3 changelog anymore 😭. So to keep things fair, I ran three rounds each on V0.3 and V0.4 with the exact same reference and prompt, had GPT shuffle them for a blind pick, and chose the best run out of three for each version. Back to the comparison: looking purely at first-glance front and three-quarter punch, V0.3 actually has flashier, more dramatic illustration-style strand energy. Look closer, though, and V0.3's back view splits open with several glaring dark gaps between strips, while cluttered side layers muddy the bun silhouette. V0.4 is noticeably more restrained and far closer to a production-ready clean asset—zero dark cracks on the back, silky continuous wide-sheet flow into a crisp, readable side bun—at the trade-off of slightly more restrained front drama and a few stiff little loops on the upper oblique crown.
+- **Notes**: First, why didn't I compare against the older V0.3 render? Honestly, it feels like my GPT-6.3 Astra got nerfed lately—using the exact same V0.3 skill and the exact same reference image, I just couldn't get it to reproduce [the result from the V0.3 changelog](changelog/v0.3_EN.md#updo-comparison) anymore 😭. So to keep things fair, I ran three rounds each on V0.3 and V0.4 with the exact same reference and prompt, had GPT shuffle them for a blind pick, and chose the best run out of three for each version. Back to the comparison: looking purely at first-glance front and three-quarter punch, V0.3 actually has flashier, more dramatic illustration-style strand energy. Look closer, though, and V0.3's back view splits open with several glaring dark gaps between strips, while cluttered side layers muddy the bun silhouette. V0.4 is noticeably more restrained and far closer to a production-ready clean asset—zero dark cracks on the back, silky continuous wide-sheet flow into a crisp, readable side bun—at the trade-off of slightly more restrained front drama and a few stiff little loops on the upper oblique crown.
 
 ---
 
